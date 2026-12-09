@@ -28,6 +28,11 @@
       "constraintsFiltering": "strict"
     },
     {
+      "description": "Actions run with CI credentials, so hold their updates longer for a compromised release to be caught and pulled. Must come before the docker rule so workflow images from other registries still get minimumReleaseAge null.",
+      "matchManagers": ["github-actions"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
       "description": "Renovate reads Docker release timestamps only from Docker Hub, so minimumReleaseAge cannot hold back images from other registries. timestamp-optional lets them through anyway, and adds a warning under Repository problems on every run. The patterns mirror how Renovate picks the registry: a first path segment containing '.' or ':' names one, and docker.io, index.docker.io and registry-1.docker.io are Docker Hub.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["/^[^/]*[.:][^/]*\\//", "!/^((index|registry-1)\\.)?docker\\.io\\//"],
